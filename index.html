@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id" data-theme="liquid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CubeSkin by starnotes studio</title>
+<link rel="stylesheet" href="./themes.css">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="Karakter 3D"></canvas>
+<header class="glass"><b>CubeSkin</b><small>Create. Customize. Pose.</small></header>
+<nav class="glass">
+  <button data-tab="pose" class="on">Pose</button><button data-tab="skin">Skin</button><button data-tab="project">Project</button><button data-tab="theme">Tema</button>
+  <button id="resetCam">Reset kamera</button><button id="grid">Grid</button>
+</nav>
+<aside id="panel" class="glass">
+  <section data-panel="pose" class="on">
+    <label>Bagian tubuh (atau ketuk di karakter)<select id="part"></select></label>
+    <div id="sliders"></div>
+    <div class="row"><button id="gizmo">Gizmo 3D</button><button id="resetPose">Reset pose</button></div>
+    <b>Preset</b><div id="presets" class="row"></div>
+    <b>Pose saya</b><input id="poseName" placeholder="Nama pose">
+    <button id="savePose">Simpan pose</button>
+    <select id="poseList" aria-label="Pose tersimpan"></select>
+    <div class="row"><button id="loadPose">Pakai</button><button id="delPose">Hapus</button><button id="exportPose">Export JSON</button></div>
+  </section>
+  <section data-panel="skin">
+    <label>Model<select id="model"><option value="classic">Classic (Steve)</option><option value="slim">Slim (Alex)</option></select></label>
+    <label>Import skin PNG 64×64<input type="file" id="skinFile" accept="image/png"></label>
+    <div class="row"><button id="exportSkin">Export skin</button><button id="shot">Screenshot</button><button id="resetSkin">Reset skin</button></div>
+    <small>Melukis skin belum tersedia. Edit PNG di aplikasi lain, lalu import kembali.</small>
+  </section>
+  <section data-panel="project">
+    <input id="projName" placeholder="Nama project">
+    <div class="row"><button id="newProj">Baru</button><button id="saveProj">Simpan</button></div>
+    <select id="projList" aria-label="Project tersimpan"></select>
+    <div class="row"><button id="openProj">Buka</button><button id="delProj">Hapus</button><button id="exportProj">Export JSON</button></div>
+    <label>Import project JSON<input type="file" id="projFile" accept=".json"></label>
+  </section>
+  <section data-panel="theme">
+    <label>Tema<select id="theme"></select></label>
+    <label>Warna aksen<input type="color" data-var="--accent"></label>
+    <label>Warna latar<input type="color" data-var="--bg"></label>
+    <label>Opasitas panel<input type="range" data-var="--op" min="0.1" max="1" step="0.02"></label>
+    <label>Blur<input type="range" data-var="--blur" data-unit="px" min="0" max="40"></label>
+    <label>Radius sudut<input type="range" data-var="--radius" data-unit="px" min="0" max="28"></label>
+    <label>Skala UI<input type="range" data-var="--scale" min="0.85" max="1.25" step="0.05"></label>
+    <button id="resetTheme">Reset tema</button>
+  </section>
+</aside>
+<div id="toast" role="status"></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
