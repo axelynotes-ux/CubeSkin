@@ -1,0 +1,8 @@
+:root{--bg:#3b4a75;--accent:#7cf0c8;--panel:255,255,255;--text:#ffffff;--op:.12;--blur:18px;--radius:18px;--scale:1}
+[data-theme=dark]{--bg:#12141c;--panel:40,44,60;--op:.55;--accent:#8ab4ff}
+[data-theme=vanilla]{--bg:#5b8731;--panel:60,45,30;--op:.9;--accent:#ffd83d;--radius:2px;--blur:0px}
+[data-theme=emerald]{--bg:#06382b;--accent:#34d399}
+[data-theme=ocean]{--bg:#0b3a66;--accent:#38bdf8}
+[data-theme=purple]{--bg:#2d1b52;--accent:#c4a1ff}
+[data-theme=neon]{--bg:#07070c;--accent:#39ff14;--panel:40,0,70;--op:.5}
+[data-theme=light]{--bg:#e6e9f0;--panel:255,255,255;--text:#1c2030;--op:.85;--accent:#2563eb}
